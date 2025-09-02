@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Dental Care - Book Appointment</title>
+  <style>
+    body { font-family: Arial, sans-serif; background:#f5f9ff; padding:20px; }
+    h1 { color:#0077cc; }
+    form { background:white; padding:20px; border-radius:10px; box-shadow:0 0 5px #ccc; max-width:500px; margin:auto; }
+    label { font-weight:bold; display:block; margin:10px 0 5px; }
+    input, select { width:100%; padding:10px; margin-bottom:15px; border:1px solid #ccc; border-radius:5px; }
+    button { background:#0077cc; color:white; padding:10px; border:none; border-radius:5px; cursor:pointer; }
+    button:hover { background:#005fa3; }
+  </style>
+</head>
+<body>
+  <h1>Dental Care - Online Booking</h1>
+  <form id="bookingForm">
+    <label>Full Name:</label>
+    <input type="text" id="name" required>
+
+    <label>Email Address:</label>
+    <input type="email" id="email" required>
+
+    <label>Phone Number:</label>
+    <input type="tel" id="phone" required>
+
+    <label>Service:</label>
+    <select id="service" required>
+      <option value="">--Select Service--</option>
+      <option>Teeth Cleaning</option>
+      <option>Root Canal</option>
+      <option>Braces Consultation</option>
+      <option>Tooth Extraction</option>
+    </select>
+
+    <label>Preferred Date:</label>
+    <input type="date" id="date" required>
+
+    <label>Preferred Time:</label>
+    <input type="time" id="time" required>
+
+    <button type="submit">Book Appointment</button>
+  </form>
+
+  <script>
+    document.getElementById("bookingForm").addEventListener("submit", function(e){
+      e.preventDefault();
+
+      // collect values
+      const booking = {
+        name: document.getElementById("name").value,
+        email: document.getElementById("email").value,
+        phone: document.getElementById("phone").value,
+        service: document.getElementById("service").value,
+        date: document.getElementById("date").value,
+        time: document.getElementById("time").value
+      };
+
+      // store in localStorage so next page can read it
+      localStorage.setItem("bookingData", JSON.stringify(booking));
+
+      // open confirmation page
+      window.location.href = "confirmation.html";
+    });
+  </script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Booking Confirmation</title>
+  <style>
+    body { font-family: Arial, sans-serif; background:#e6f7ff; padding:20px; }
+    h1 { color:#0077cc; }
+    .box { background:white; padding:20px; border-radius:10px; max-width:500px; margin:auto; box-shadow:0 0 5px #ccc; }
+    p { margin:8px 0; }
+  </style>
+</head>
+<body>
+  <h1>✅ Booking Confirmed</h1>
+  <div class="box">
+    <h2>Appointment Details</h2>
+    <p><b>Name:</b> <span id="name"></span></p>
+    <p><b>Email:</b> <span id="email"></span></p>
+    <p><b>Phone:</b> <span id="phone"></span></p>
+    <p><b>Service:</b> <span id="service"></span></p>
+    <p><b>Date:</b> <span id="date"></span></p>
+    <p><b>Time:</b> <span id="time"></span></p>
+  </div>
+
+  <script>
+    // read booking from localStorage
+    const booking = JSON.parse(localStorage.getItem("bookingData"));
+
+    if (booking) {
+      document.getElementById("name").textContent = booking.name;
+      document.getElementById("email").textContent = booking.email;
+      document.getElementById("phone").textContent = booking.phone;
+      document.getElementById("service").textContent = booking.service;
+      document.getElementById("date").textContent = booking.date;
+      document.getElementById("time").textContent = booking.time;
+    }
+  </script>
+</body>
+</html>
